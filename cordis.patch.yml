@@ -1,0 +1,6 @@
+# dsh-idea-wall bundle patch —— 在宿主 profile 里插入一行「灵感墙」插件。
+# name 会从 profile 自己的 node_modules 里解析，所以安装时把本包放进
+# <profile>/node_modules/dsh-idea-wall 即可（或 `dsh plugin --profile <profile> add <路径>`）。
+- insert:
+    - id: idea-wall
+      name: dsh-idea-wall

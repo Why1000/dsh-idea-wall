@@ -1,0 +1,54 @@
+{
+  "name": "dsh-idea-wall",
+  "version": "0.1.0",
+  "description": "灵感墙：便签记下灵感，停笔后自动读一遍并展开成思维导图；留下进抽屉，不留进黑盒，可导出单文件备份并还原。",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "scripts",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "author": "Why1000",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "idea-wall",
+    "sticky-notes",
+    "notes",
+    "mind-map"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Why1000/dsh-idea-wall.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Why1000/dsh-idea-wall/issues"
+  },
+  "homepage": "https://github.com/Why1000/dsh-idea-wall#readme",
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": ">=3.0.0 <4.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-modules",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  }
+}

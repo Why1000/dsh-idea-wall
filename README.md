@@ -4,6 +4,8 @@
 
 A sticky-note wall for DeepSeek Harness. Write a thought, stop typing, and the plugin reads it and expands it into a mind map. Keep it, or drop it into a black box you don't have to look at.
 
+![灵感墙：左边标题树与便签墙，中间是便签卡片，右边是阅读器与思维导图](assets/screenshot-1.png)
+
 ## 它做什么
 
 灵感墙不是「记下来就完了」的笔记。它的重点在第 4 步：**读一遍**。

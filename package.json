@@ -1,6 +1,6 @@
 {
   "name": "dsh-idea-wall",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "灵感墙：便签记下灵感，停笔后自动读一遍并展开成思维导图；留下进抽屉，不留进黑盒，可导出单文件备份并还原。",
   "type": "module",
   "main": "./lib/index.js",

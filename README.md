@@ -83,7 +83,7 @@ A sticky-note wall for DeepSeek Harness. Write a thought, stop typing, and the p
 
 ```sh
 # 在目标 profile 里
-dsh plugin add dsh-idea-wall@0.1.0
+dsh plugin add dsh-idea-wall@0.1.1
 ```
 
 手动（不走包管理器时）：把仓库放进 profile 的 `node_modules/dsh-idea-wall`，在 profile 的 `package.json` 里加依赖，并把包名加进 `dsh.profile.bundles`，然后重启 Harness。
@@ -134,6 +134,18 @@ node scripts/selftest.mjs <临时目录>   # 不开 GUI 跑一遍：建档 → �
 - 前端只用宿主提供的 React 与 slot API，没有自己的依赖；`@deepseek-ai/schemastery` 是 peer 依赖（宿主自带 3.x）。
 - 备份是 JSON 单文件，不做压缩与加密；要存到别处请自己复制 `backups/` 里的文件。
 - 黑盒只是「界面上不下发正文」，不是加密——正文仍在你自己机器的 `blackbox/` 里。
+
+## 更新日志
+
+### 0.1.1（2026-12-13）
+
+- 修复：生成总结后点「留下」，总结文字会消失。现在点「留下」不再清空，刷新页面或重载插件后仍在。
+- 总结改为结构化渲染（标题、导语、小节），并同时写进抽屉里的 `note.md`（正文 + 思考树 + 定稿），档案可以离线阅读。
+- 之前已经生成过、但一直显示不全的总结，升级后直接就能看到。
+
+### 0.1.0（2026-12-12）
+
+- 首个公开版本：便签墙、停笔自动读、思维导图、抽屉与黑盒、单文件备份与还原。
 
 ## License
 

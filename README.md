@@ -42,6 +42,14 @@ A sticky-note wall for DeepSeek Harness. Write a thought, stop typing, and the p
 
 选「不留」的便签正文搬进 `blackbox/`，面板上只留标题和「掀盖」，默认不下发正文。掀盖才能再看一眼，看完可以改成「留下」。在抽屉里删掉的便签会在黑盒留一个「已经没了」的空位——删掉的是内容，不是记忆。
 
+## 权限与路由准入
+
+插件对宿主暴露了四条同源 HTTP 路由，全部在 `/api/idea-wall/` 下：`state`（读墙）、`call`（所有操作）、`backup`（下载备份）、`restore`（上传还原）。
+
+- 每条路由注册时都显式声明 `auth: 'required'`，由 DeepSeek Harness 的 WebServer 在进入 handler 之前做准入：来源检查（Host / Origin / Sec-Fetch-Site，防 DNS rebinding 与跨站请求）和浏览器凭据校验（经 `connection` 的登录会话）。没通过的请求由宿主直接挡下（401 / 403 / 503），不会到达插件代码。
+- 需要 DeepSeek Harness **≥ 0.2.3**（`package.json` 的 `engines.dsh` 已声明 `>=0.2.3`）。旧宿主不认识路由的 `auth` 字段，会直接调用 handler 而不传已准入的 `PeerScope`；这种情况下插件自己的 `admitted()` 守卫会拒绝执行并返回 `503`（`error: "admission-unavailable"`），不读也不写任何便签。
+- 准入发生在方法检查、读请求体、加载数据之前。插件不提供匿名入口，也没有绕过准入的开关。
+
 ## 备份与还原
 
 - **一键导出**：把当前全部数据（标题树、层级、便签正文、每张便签的阅读历史与导图、定稿总结、黑盒条目、思考节奏设置）打成**一个 JSON 文件**，写到数据目录的 `backups/` 下，同时触发一次浏览器下载。导出过程只读，不改现有数据。
@@ -83,8 +91,10 @@ A sticky-note wall for DeepSeek Harness. Write a thought, stop typing, and the p
 
 ```sh
 # 在目标 profile 里
-dsh plugin add dsh-idea-wall@0.1.1
+dsh plugin add dsh-idea-wall@0.1.2
 ```
+
+需要 DeepSeek Harness ≥ 0.2.3。从更早的版本升级：宿主先升到 0.2.3 或更新，再升级插件。
 
 手动（不走包管理器时）：把仓库放进 profile 的 `node_modules/dsh-idea-wall`，在 profile 的 `package.json` 里加依赖，并把包名加进 `dsh.profile.bundles`，然后重启 Harness。
 
@@ -124,6 +134,7 @@ dsh plugin add dsh-idea-wall@0.1.1
 
 ```sh
 node --check lib/client.js            # 语法
+node --test scripts/admission.test.mjs # 路由准入（node --test 在受限沙箱会派生失败，等价于直接 node scripts/admission.test.mjs）
 node scripts/selftest.mjs <临时目录>   # 不开 GUI 跑一遍：建档 → 指纹 → 读 → 留下/不留 → 定稿
 ```
 
@@ -136,6 +147,13 @@ node scripts/selftest.mjs <临时目录>   # 不开 GUI 跑一遍：建档 → �
 - 黑盒只是「界面上不下发正文」，不是加密——正文仍在你自己机器的 `blackbox/` 里。
 
 ## 更新日志
+
+### 0.1.2（2026-12-21）
+
+- 接入 DSH 路由准入：四条 `/api/idea-wall/*` 路由全部显式 `auth: 'required'`，由宿主校验来源与登录凭据后才进入 handler；handler 另加 fail-closed 守卫，拿不到已准入的 `PeerScope` 时返回 503，不读不写任何数据（兼容旧宿主时的兜底）。
+- `package.json` 声明 `engines.dsh: ">=0.2.3"` 并升至 0.1.2；新增 `scripts/admission.test.mjs` 覆盖「声明 required / 无 Peer 拒绝 / 有 Peer 正常 / 准入先于方法与数据」。
+- 修复：`/call` 或 `/restore` 收到格式不合法的 JSON 请求体时，解析异常在事件回调里变成未捕获异常，会把整个 Harness 进程带崩。现在只让这一个请求得到 `400 bad-request`，进程与其他会话不受影响；补充了回归测试。
+- README 增加「权限与路由准入」一节。
 
 ### 0.1.1（2026-12-13）
 

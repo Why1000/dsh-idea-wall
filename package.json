@@ -1,6 +1,6 @@
 {
   "name": "dsh-idea-wall",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "灵感墙：便签记下灵感，停笔后自动读一遍并展开成思维导图；留下进抽屉，不留进黑盒，可导出单文件备份并还原。",
   "type": "module",
   "main": "./lib/index.js",
@@ -35,6 +35,9 @@
     "url": "https://github.com/Why1000/dsh-idea-wall/issues"
   },
   "homepage": "https://github.com/Why1000/dsh-idea-wall#readme",
+  "engines": {
+    "dsh": ">=0.2.3"
+  },
   "peerDependencies": {
     "@deepseek-ai/schemastery": ">=3.0.0 <4.0.0"
   },
